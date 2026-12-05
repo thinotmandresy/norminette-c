@@ -4,6 +4,7 @@ CFLAGS = -Wall -Werror -Wextra -I include
 
 SRCS = \
 	src/main.c \
+	src/source.c \
 	src/utils/file.c \
 	src/utils/vec.c \
 	src/utils/strbuf.c

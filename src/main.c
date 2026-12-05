@@ -1,24 +1,40 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "utils.h"
+#include "source.h"
+
+static void	print_line(const t_line *ln, size_t n)
+{
+	printf("%4zu | vis %3d | ", n, line_visual_col(ln, ln->len));
+	fwrite(ln->start, 1, ln->len, stdout);
+	putchar('\n');
+}
+
+static int	process_file(const char *path)
+{
+	t_source	src;
+	size_t		i;
+
+	if (src_load(&src, path) != 0)
+	{
+		fprintf(stderr, "Could not read file '%s'\n", path);
+		return (1);
+	}
+	i = 0;
+	while (i < src.lines.len)
+	{
+		print_line(vec_at(&src.lines, i), i + 1);
+		i++;
+	}
+	src_free(&src);
+	return (0);
+}
 
 int	main(int argc, char *argv[])
 {
-	char	*text;
-	size_t	len;
-
 	if (argc < 2)
 	{
 		fprintf(stderr, "Missing arg\n");
 		return (2);
 	}
-	text = read_file(argv[1], &len);
-	if (text == NULL)
-	{
-		fprintf(stderr, "Could not read file '%s'\n", argv[1]);
-		return (1);
-	}
-	fwrite(text, 1, len, stdout);
-	free(text);
-	return (0);
+	return (process_file(argv[1]));
 }
