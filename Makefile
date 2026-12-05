@@ -7,6 +7,8 @@ SRCS = \
 	src/source.c \
 	src/report/report.c \
 	src/report/report_print.c \
+	src/rules/registry.c \
+	src/rules/line_rules.c \
 	src/utils/file.c \
 	src/utils/vec.c \
 	src/utils/strbuf.c

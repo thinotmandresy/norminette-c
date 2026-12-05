@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "report.h"
+#include "rules.h"
 #include "source.h"
 
 static int	process_file(const char *path)
@@ -15,7 +16,7 @@ static int	process_file(const char *path)
 		return (1);
 	}
 	rep_init(&rep);
-	rep_add(&rep, 1, 1, "INVALID_HEADER", "Missing or invalid 42 header");
+	run_rules(&src, &rep);
 	rep_sort(&rep);
 	rep_print(&rep, path);
 	status = (rep.errors.len != 0);

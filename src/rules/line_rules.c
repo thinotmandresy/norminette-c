@@ -1,0 +1,19 @@
+#include "rules.h"
+
+#define MAX_COLS 80
+
+void	rule_line_too_long(const t_source *s, t_report *r)
+{
+	size_t			i;
+	const t_line	*l;
+
+	i = 0;
+	while (i < s->lines.len)
+	{
+		l = vec_at(&s->lines, i);
+		if (line_visual_col(l, l->len) > MAX_COLS)
+			rep_add(r, (int)i + 1, MAX_COLS + 1, "LINE_TOO_LONG",
+					"Line too long");
+		i++;
+	}
+}
