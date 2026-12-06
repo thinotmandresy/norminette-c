@@ -53,7 +53,7 @@ void	rep_print(const t_report *r, const char *path)
 	while (i < r->errors.len)
 	{
 		e = vec_at(&r->errors, i);
-		printf("Error: %-*s (line: %3d, col: %3d:\t%s\n",
+		printf("Error: %-*s (line: %3d, col: %3d):\t%s\n",
 				REP_NAME_W, e->code, e->line, e->col, e->msg);
 		i++;
 	}
