@@ -32,8 +32,14 @@ void	rule_42_header(const t_source *s, t_report *r)
 	int				at;
 	const t_line	*l;
 
-	if (header_is_valid(s))
+	if (s->lines.len == 0 || header_is_valid(s))
 		return ;
+	l = vec_at(&s->lines, 0);
+	if (l->len == 0)
+	{
+		rep_add(r, 1, 1, C_BAD_HEADER, M_BAD_HEADER);
+		return ;
+	}
 	at = first_code_line(s);
 	if (at < 0)
 		return ;
