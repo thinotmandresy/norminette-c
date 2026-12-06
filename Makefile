@@ -8,7 +8,11 @@ SRCS = \
 	src/report/report.c \
 	src/report/report_print.c \
 	src/rules/registry.c \
-	src/rules/line_rules.c \
+	src/rules/header_check.c \
+	src/rules/header_rule.c \
+	src/rules/line_empty.c \
+	src/rules/line_len.c \
+	src/rules/line_ws.c \
 	src/utils/file.c \
 	src/utils/vec.c \
 	src/utils/strbuf.c

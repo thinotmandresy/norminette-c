@@ -2,6 +2,11 @@
 
 const t_rule_fn	g_rules[] = {
 	rule_line_too_long,
+	rule_42_header,
+	rule_trailing_ws,
+	rule_space_instead_of_tab,
+	rule_consec_empty_lines,
+	rule_empty_line_start_eof,
 	NULL
 };
 
