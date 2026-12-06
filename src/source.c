@@ -2,9 +2,17 @@
 #include <string.h>
 #include "source.h"
 
+static size_t	line_trim_cr(const char *start, size_t len, int has_nl)
+{
+	if (has_nl && len > 0 && start[len - 1] == '\r')
+		return (len - 1);
+	return (len);
+}
+
 int	src_split_lines(t_source *src)
 {
 	size_t		pos;
+	size_t		raw;
 	t_line		line;
 	const char	*nl;
 
@@ -14,15 +22,16 @@ int	src_split_lines(t_source *src)
 	{
 		line.start = src->text + pos;
 		nl = memchr(line.start, '\n', src->len - pos);
-		line.len = src->len - pos;
+		raw = src->len - pos;
 		if (nl != NULL)
-			line.len = (size_t)(nl - line.start);
+			raw = (size_t)(nl - line.start);
+		line.len = line_trim_cr(line.start, raw, nl != NULL);
 		if (vec_push(&src->lines, &line) != 0)
 		{
 			vec_free(&src->lines);
 			return (-1);
 		}
-		pos = pos + line.len + (nl != NULL);
+		pos = pos + raw + (nl != NULL);
 	}
 	return (0);
 }
